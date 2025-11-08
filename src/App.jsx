@@ -1,55 +1,21 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
-
-import Navigation from '/src/project/Navigation';
-import Container from '/src/project/Container';
-import Button from '/src/project/Button';
+import Header from './project/Header'
+import Footer from './project/Footer'
+import Content from './project/Content'
 
 function App() {
+  const [currentLab, setCurrentLab] = useState(1)
   const [count, setCount] = useState(0)
 
-  const handleButtonClick = () => {
-    setCount(count + 5)
-  }
-
   return (
-    <>
-    <Navigation />
-
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-
-
-      <Container>
-        <h1>Hello World App</h1>
-        <div className="card">
-          <button onClick={() => setCount((count) => count + 1)}>
-            count is {count}
-          </button>
-
-          <div style={{ marginTop: '20px' }}>
-            <Button onClick={handleButtonClick} variant="primary">
-              Кнопка плюс пять
-            </Button>
-          </div>
-          
-
-          
-        </div>
-        
-        <p className="read-the-docs">
-          Click on the Vite and React logos to learn more
-        </p>
-      </Container>
-    </>
+    <div className="app">
+      <Header onLabSelect={setCurrentLab} currentLab={currentLab}/>
+      <div className="content-area">
+        <Content currentLab={currentLab} count={count} setCount={setCount}/>
+      </div> 
+      <Footer/>
+    </div>
   )
 }
 

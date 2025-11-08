@@ -1,17 +1,25 @@
-import React from 'react';
-import './navigation.css';
+import React from 'react'
+import './Navigation.css'
 
-const Navigation = () => {
+const Navigation = ({ onLabSelect, currentLab }) => {
   return (
     <nav className="navigation">
-      <div className="nav-brand">My App</div>
       <ul className="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li 
+          className={currentLab === 1 ? 'active' : ''}
+          onClick={() => onLabSelect(1)}
+        >
+          Лаб 2
+        </li>
+        <li 
+          className={currentLab === 2 ? 'active' : ''}
+          onClick={() => onLabSelect(2)}
+        >
+          Лаб 3
+        </li>
       </ul>
     </nav>
-  );
-};
+  )
+}
 
-export default Navigation;
+export default Navigation
